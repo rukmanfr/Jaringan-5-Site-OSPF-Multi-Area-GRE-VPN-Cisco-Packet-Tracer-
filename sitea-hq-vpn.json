@@ -1,0 +1,113 @@
+{
+  "name": "SiteA-HQ-VPN",
+  "devices": [
+    {"name": "ISP", "model": "2911", "category": "router", "role": "edge_router", "x": 700, "y": 70, "interfaces": {"GigabitEthernet0/0": "200.1.1.1/30", "GigabitEthernet0/1": "200.1.2.1/30"}, "gateway": "", "interfaces_v6": {}, "gateway_v6": "", "vlan": 0, "wireless": false, "ap": ""},
+
+    {"name": "HQ-R", "model": "2911", "category": "router", "role": "edge_router", "x": 330, "y": 110, "interfaces": {"GigabitEthernet0/0": "200.1.1.2/30", "GigabitEthernet0/1": "10.0.0.1/24"}, "gateway": "", "interfaces_v6": {}, "gateway_v6": "", "vlan": 0, "wireless": false, "ap": ""},
+    {"name": "HQ-SW1", "model": "2960-24TT", "category": "switch", "role": "access_switch", "x": 250, "y": 210, "interfaces": {}, "gateway": "", "interfaces_v6": {}, "gateway_v6": "", "vlan": 0, "wireless": false, "ap": ""},
+    {"name": "HQ-PC1", "model": "PC-PT", "category": "pc", "role": "end_host", "x": 150, "y": 290, "interfaces": {"FastEthernet0": "10.0.0.10/24"}, "gateway": "10.0.0.1", "interfaces_v6": {}, "gateway_v6": "", "vlan": 0, "wireless": false, "ap": ""},
+    {"name": "HQ-PC2", "model": "PC-PT", "category": "pc", "role": "end_host", "x": 300, "y": 290, "interfaces": {"FastEthernet0": "10.0.0.11/24"}, "gateway": "10.0.0.1", "interfaces_v6": {}, "gateway_v6": "", "vlan": 0, "wireless": false, "ap": ""},
+
+    {"name": "SiteA-R1", "model": "2911", "category": "router", "role": "edge_router", "x": 940, "y": 110, "interfaces": {"GigabitEthernet0/0": "200.1.2.2/30", "GigabitEthernet0/1": "10.1.0.1/30", "GigabitEthernet0/2": "10.1.1.1/24"}, "gateway": "", "interfaces_v6": {}, "gateway_v6": "", "vlan": 0, "wireless": false, "ap": ""},
+    {"name": "SiteA-R2", "model": "2911", "category": "router", "role": "edge_router", "x": 1150, "y": 110, "interfaces": {"GigabitEthernet0/1": "10.1.0.2/30", "GigabitEthernet0/2": "10.1.2.1/24"}, "gateway": "", "interfaces_v6": {}, "gateway_v6": "", "vlan": 0, "wireless": false, "ap": ""},
+    {"name": "SiteA-SW1", "model": "2960-24TT", "category": "switch", "role": "access_switch", "x": 850, "y": 210, "interfaces": {}, "gateway": "", "interfaces_v6": {}, "gateway_v6": "", "vlan": 0, "wireless": false, "ap": ""},
+    {"name": "SiteA-SW2", "model": "2960-24TT", "category": "switch", "role": "access_switch", "x": 1150, "y": 210, "interfaces": {}, "gateway": "", "interfaces_v6": {}, "gateway_v6": "", "vlan": 0, "wireless": false, "ap": ""},
+    {"name": "SiteA-PC1", "model": "PC-PT", "category": "pc", "role": "end_host", "x": 790, "y": 300, "interfaces": {"FastEthernet0": "10.1.1.10/24"}, "gateway": "10.1.1.1", "interfaces_v6": {}, "gateway_v6": "", "vlan": 0, "wireless": false, "ap": ""},
+    {"name": "SiteA-PC2", "model": "PC-PT", "category": "pc", "role": "end_host", "x": 890, "y": 300, "interfaces": {"FastEthernet0": "10.1.1.11/24"}, "gateway": "10.1.1.1", "interfaces_v6": {}, "gateway_v6": "", "vlan": 0, "wireless": false, "ap": ""},
+    {"name": "SiteA-PC3", "model": "PC-PT", "category": "pc", "role": "end_host", "x": 1090, "y": 300, "interfaces": {"FastEthernet0": "10.1.2.10/24"}, "gateway": "10.1.2.1", "interfaces_v6": {}, "gateway_v6": "", "vlan": 0, "wireless": false, "ap": ""},
+    {"name": "SiteA-PC4", "model": "PC-PT", "category": "pc", "role": "end_host", "x": 1190, "y": 300, "interfaces": {"FastEthernet0": "10.1.2.11/24"}, "gateway": "10.1.2.1", "interfaces_v6": {}, "gateway_v6": "", "vlan": 0, "wireless": false, "ap": ""}
+  ],
+  "modules": [],
+  "links": [
+    {"device_a": "HQ-R", "port_a": "GigabitEthernet0/0", "device_b": "ISP", "port_b": "GigabitEthernet0/0", "cable": "cross"},
+    {"device_a": "SiteA-R1", "port_a": "GigabitEthernet0/0", "device_b": "ISP", "port_b": "GigabitEthernet0/1", "cable": "cross"},
+    {"device_a": "HQ-R", "port_a": "GigabitEthernet0/1", "device_b": "HQ-SW1", "port_b": "GigabitEthernet0/1", "cable": "straight"},
+    {"device_a": "HQ-SW1", "port_a": "FastEthernet0/1", "device_b": "HQ-PC1", "port_b": "FastEthernet0", "cable": "straight"},
+    {"device_a": "HQ-SW1", "port_a": "FastEthernet0/2", "device_b": "HQ-PC2", "port_b": "FastEthernet0", "cable": "straight"},
+    {"device_a": "SiteA-R1", "port_a": "GigabitEthernet0/1", "device_b": "SiteA-R2", "port_b": "GigabitEthernet0/1", "cable": "cross"},
+    {"device_a": "SiteA-R1", "port_a": "GigabitEthernet0/2", "device_b": "SiteA-SW1", "port_b": "GigabitEthernet0/1", "cable": "straight"},
+    {"device_a": "SiteA-R2", "port_a": "GigabitEthernet0/2", "device_b": "SiteA-SW2", "port_b": "GigabitEthernet0/1", "cable": "straight"},
+    {"device_a": "SiteA-SW1", "port_a": "FastEthernet0/1", "device_b": "SiteA-PC1", "port_b": "FastEthernet0", "cable": "straight"},
+    {"device_a": "SiteA-SW1", "port_a": "FastEthernet0/2", "device_b": "SiteA-PC2", "port_b": "FastEthernet0", "cable": "straight"},
+    {"device_a": "SiteA-SW2", "port_a": "FastEthernet0/1", "device_b": "SiteA-PC3", "port_b": "FastEthernet0", "cable": "straight"},
+    {"device_a": "SiteA-SW2", "port_a": "FastEthernet0/2", "device_b": "SiteA-PC4", "port_b": "FastEthernet0", "cable": "straight"}
+  ],
+  "dhcp_pools": [],
+  "static_routes": [],
+  "ospf_configs": [
+    {"router": "SiteA-R1", "process_id": 1, "router_id": "1.1.1.1", "networks": [
+      {"network": "10.1.0.0", "wildcard": "0.0.0.3", "area": 0},
+      {"network": "10.1.1.0", "wildcard": "0.0.0.255", "area": 1}
+    ]},
+    {"router": "SiteA-R2", "process_id": 1, "router_id": "2.2.2.2", "networks": [
+      {"network": "10.1.0.0", "wildcard": "0.0.0.3", "area": 0},
+      {"network": "10.1.2.0", "wildcard": "0.0.0.255", "area": 2}
+    ]}
+  ],
+  "rip_configs": [],
+  "eigrp_configs": [],
+  "vlans": [],
+  "access_ports": [],
+  "trunks": [],
+  "subinterfaces": [],
+  "validations": [
+    {"check_type": "ping", "from_device": "HQ-PC1", "to_target": "10.1.1.10", "expected": "Reply"},
+    {"check_type": "ping", "from_device": "HQ-PC1", "to_target": "10.1.2.10", "expected": "Reply"},
+    {"check_type": "ping", "from_device": "SiteA-PC1", "to_target": "10.1.2.10", "expected": "Reply"}
+  ],
+  "dual_stack": false,
+  "extra_cli": {
+    "ISP": [
+      "interface Loopback0",
+      "ip address 8.8.8.8 255.255.255.255",
+      "exit"
+    ],
+    "HQ-R": [
+      "crypto isakmp policy 10",
+      "encr aes",
+      "hash sha",
+      "authentication pre-share",
+      "group 2",
+      "exit",
+      "crypto isakmp key vpnkey123 address 200.1.2.2",
+      "crypto ipsec transform-set TS esp-aes esp-sha-hmac",
+      "exit",
+      "access-list 100 permit ip 10.0.0.0 0.0.0.255 10.1.0.0 0.0.3.255",
+      "crypto map VPNMAP 10 ipsec-isakmp",
+      "set peer 200.1.2.2",
+      "set transform-set TS",
+      "match address 100",
+      "exit",
+      "interface GigabitEthernet0/0",
+      "crypto map VPNMAP",
+      "exit",
+      "ip route 0.0.0.0 0.0.0.0 200.1.1.1"
+    ],
+    "SiteA-R1": [
+      "crypto isakmp policy 10",
+      "encr aes",
+      "hash sha",
+      "authentication pre-share",
+      "group 2",
+      "exit",
+      "crypto isakmp key vpnkey123 address 200.1.1.2",
+      "crypto ipsec transform-set TS esp-aes esp-sha-hmac",
+      "exit",
+      "access-list 100 permit ip 10.1.0.0 0.0.3.255 10.0.0.0 0.0.0.255",
+      "crypto map VPNMAP 10 ipsec-isakmp",
+      "set peer 200.1.1.2",
+      "set transform-set TS",
+      "match address 100",
+      "exit",
+      "interface GigabitEthernet0/0",
+      "crypto map VPNMAP",
+      "exit",
+      "ip route 0.0.0.0 0.0.0.0 200.1.2.1",
+      "router ospf 1",
+      "default-information originate",
+      "exit"
+    ]
+  },
+  "errors": [],
+  "warnings": []
+}
